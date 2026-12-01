@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import PaymentInstructions from "./payment-instructions";
 import VideoPlayer from "./video-player";
+import LessonContent from "@/components/lesson-content";
 export const instant = false;
 
 export default async function CoursePage({
@@ -140,16 +141,11 @@ export default async function CoursePage({
                       <VideoPlayer lessonId={lesson.id} />
                     )}
 
-     {lesson.contentRu && (
-                      <div className="mt-5 whitespace-pre-wrap leading-8 text-slate-300">
-                        {lesson.contentRu}
-                      </div>
-                    )}
-
-                    {!lesson.contentRu && lesson.contentEn && (
-                      <div className="mt-5 whitespace-pre-wrap leading-8 text-slate-300">
-                        {lesson.contentEn}
-                      </div>
+     {(lesson.contentRu || lesson.contentEn) && (
+                      <LessonContent
+                        content={lesson.contentRu || lesson.contentEn || ""}
+                        lessonId={lesson.id}
+                      />
                     )}
                   </article>
                 ))}

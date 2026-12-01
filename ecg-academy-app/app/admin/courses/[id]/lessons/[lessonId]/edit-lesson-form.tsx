@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import LessonContentField from "@/components/lesson-content-field";
 
 type Lesson = {
   id: string;
@@ -93,33 +94,23 @@ export default function EditLessonForm({
         />
       </div>
 
-      <div>
-        <label className="mb-2 block text-sm">Учебный материал на русском</label>
-        <textarea
-          name="contentRu"
-          rows={8}
-          maxLength={50000}
-          defaultValue={lesson.contentRu}
-          className={inputClass}
-        />
-      </div>
+      <LessonContentField
+        name="contentRu"
+        label="Учебный материал на русском"
+        defaultValue={lesson.contentRu}
+      />
+
+      <LessonContentField
+        name="contentEn"
+        label="Учебный материал на английском"
+        defaultValue={lesson.contentEn}
+      />
 
       <div>
-        <label className="mb-2 block text-sm">Учебный материал на английском</label>
-        <textarea
-          name="contentEn"
-          rows={8}
-          maxLength={50000}
-          defaultValue={lesson.contentEn}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className="mb-2 block text-sm">Ссылка на видео</label>
+        <label className="mb-2 block text-sm">Видео (ссылка или ключ загруженного файла)</label>
         <input
           name="videoUrl"
-          type="url"
+          type="text"
           maxLength={2000}
           defaultValue={lesson.videoUrl}
           placeholder="https://..."

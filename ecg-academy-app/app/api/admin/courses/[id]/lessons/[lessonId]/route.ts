@@ -49,7 +49,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 
   const videoUrl = parsed.data.videoUrl.trim();
 
-  if (videoUrl) {
+  if (videoUrl && !/^lessons\/[0-9a-f-]+\.mp4$/i.test(videoUrl)) {
     try {
       const url = new URL(videoUrl);
       if (url.protocol !== "https:" && url.protocol !== "http:") {

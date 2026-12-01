@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import LessonContentField from "@/components/lesson-content-field";
 
 export default function NewLessonForm({
   courseId,
@@ -116,31 +117,15 @@ export default function NewLessonForm({
         <input required name="titleEn" maxLength={200} className={inputClass} />
       </div>
 
-      <div>
-        <label className="mb-2 block text-sm">
-          Учебный материал на русском
-        </label>
-        <textarea
-          name="contentRu"
-          rows={8}
-          maxLength={50000}
-          className={inputClass}
-          placeholder="Вставь сюда текст урока..."
-        />
-      </div>
+      <LessonContentField
+        name="contentRu"
+        label="Учебный материал на русском"
+      />
 
-      <div>
-        <label className="mb-2 block text-sm">
-          Учебный материал на английском
-        </label>
-        <textarea
-          name="contentEn"
-          rows={8}
-          maxLength={50000}
-          className={inputClass}
-          placeholder="Enter lesson text..."
-        />
-      </div>
+      <LessonContentField
+        name="contentEn"
+        label="Учебный материал на английском"
+      />
 
       <div>
         <label className="mb-2 block text-sm">
